@@ -1,4 +1,4 @@
-# Hi, I'm <Anushri Namdeo> 👋
+# Hi, I'm Anushri Namdeo 👋
 
 Backend-focused software engineer from India. I graduated in 2025 with a B.Tech in Information Technology, and I build queue-driven backends, full-stack web apps and AI apps with Node.js, TypeScript and React.
 
