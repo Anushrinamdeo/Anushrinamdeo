@@ -1,28 +1,104 @@
-# Hi, I'm Anushri 👋 | Software Development Engineer
+# Job Portal and Recruitment Platform
 
-I build **scalable backend systems** and **high-integrity data pipelines**. My engineering philosophy focuses on fault tolerance, asynchronous architecture, and leveraging data to drive system optimization.
+A full-stack MERN application where **recruiters** post jobs and manage applicants, and **job seekers** search, filter and apply. Access is controlled with JWT authentication, protected routes and role-based permissions.
 
----
+**Live demo:** <add link, or delete this line if not deployed>
+**Demo login:** <add a test recruiter and test job seeker, if you want visitors to try it>
 
-### 🏗️ Featured Engineering Projects
+![Screenshot](docs/screenshot.png)
 
-#### 🚀 [Event-Driven Order Processing System](https://github.com/Anushrinamdeo/Event-Driven-Order-Processing-System)
-*Distributed Systems | Node.js, Bull/RabbitMQ, Redis, Docker Compose*
-*   **System Design:** Decomposed a multi-stage order processing lifecycle into independent, fault-isolated asynchronous micro-stages.
-*   **Data Resiliency:** Implemented exponential backoff retry mechanisms and **Dead Letter Queue (DLQ)** structures to guarantee zero silent failures and achieve complete end-to-end auditability.
-*   **Monitoring:** Developed a real-time health dashboard to track queue throughput, network consumer lag, and failure rates.
+## Features
 
-#### 🔐 [Automated Recruitment Pipeline](https://github.com/Anushrinamdeo/job-portal-mern)
-*Full-Stack | React.js, Node.js, Express.js, MongoDB, JWT*
-*   **Security Architecture:** Engineered a robust MERN application featuring **Role-Based Access Control (RBAC)** to enforce clear data isolation boundaries between multi-tier users.
-*   **Session Management:** Implemented secure user authentication and identity verification using cryptographically signed JSON Web Tokens (JWT).
-*   **Performance Optimization:** Scaled database response efficiency by applying targeted indexing strategies for heavy multi-parameter filtering.
+### Job seekers
+- Register, log in and browse jobs
+- Search and filter job listings
+- Apply to jobs and track application status
 
-#### 📈 [High-Integrity Financial Engine](https://github.com/Anushrinamdeo/Bank-Management-System)
-*Backend Logic & Data Integrity | Java, OOP, SQL*
-*   **Deterministic Logic:** Programmed a validation-first banking system processing core transactions (deposits, tracking, reconciliation) backed by strict exception handling.
-*   **State Preservation:** Implemented precise runtime transaction history tracking to mirror high-grade logging and auditability practices.
-*   **Modular Architecture:** Isolated strict data validation constraints into standalone modules, protecting core business routines from regression cycles.
+### Recruiters
+- Post and manage jobs
+- View applicants for each job and update their status (<accept or reject: keep what you built>)
+
+### Platform
+- **JWT authentication** with protected routes
+- **Role-based access control (RBAC):** token and role checks in middleware on the API routes
+- **MongoDB indexes** on job search fields
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React |
+| Backend | Node.js, Express |
+| Database | MongoDB |
+| Auth | JSON Web Tokens (JWT) |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Browser[React app] -->|REST API + JWT| API[Express API]
+    API --> Auth[Auth and role middleware]
+    Auth --> Routes[Jobs and applications routes]
+    Routes --> DB[(MongoDB)]
+```
+
+## Getting started
+
+### Prerequisites
+- Node.js 18 or newer
+- A MongoDB database (local or Atlas)
+
+### Run it
+```bash
+git clone <repository-url>
+cd <repository-folder>
+
+# backend
+cd backend
+npm install
+cp .env.example .env
+npm run dev
+
+# frontend (in a second terminal)
+cd frontend
+npm install
+npm run dev
+```
+
+### Environment variables
+| Variable | Purpose |
+|---|---|
+| `MONGO_URI` | MongoDB connection string |
+| `JWT_SECRET` | Secret used to sign tokens |
+| `PORT` | Backend port |
+| <add the rest from your `.env.example`> | |
+
+## API overview
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| POST | `<path>` | Public | Register |
+| POST | `<path>` | Public | Log in |
+| GET | `<path>` | Public | List and search jobs |
+| POST | `<path>` | Recruiter | Create a job |
+| POST | `<path>` | Job seeker | Apply to a job |
+| <add the rest> | | | |
+
+## Search performance
+I added indexes on the job search fields and checked the query plan with `explain("executionStats")`.
+
+| Records | Without index | With index |
+|---|---|---|
+| <your count> | <your ms> | <your ms> |
+
+<Fill in your measured numbers, or delete this section.>
+
+## What I learned
+- How JWT authentication works end to end: signing, storing, verifying and expiry
+- How to protect routes and check roles in middleware
+- How indexes change MongoDB query plans
+- <add one or two things you learned yourself>
+
 
 ---
   
