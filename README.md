@@ -1,103 +1,41 @@
-# Job Portal and Recruitment Platform
+# Hi, I'm <Anushri Namdeo> 👋
 
-A full-stack MERN application where **recruiters** post jobs and manage applicants, and **job seekers** search, filter and apply. Access is controlled with JWT authentication, protected routes and role-based permissions.
+Backend-focused software engineer from India. I graduated in 2025 with a B.Tech in Information Technology, and I build queue-driven backends, full-stack web apps and AI apps with Node.js, TypeScript and React.
 
-**Live demo:** <add link, or delete this line if not deployed>
-**Demo login:** <add a test recruiter and test job seeker, if you want visitors to try it>
+💼 Open to backend and full-stack roles
 
-![Screenshot](docs/screenshot.png)
+## Projects
 
-## Features
+### [DocSense]([<repo-link>](https://github.com/Anushrinamdeo/DocSense)): multi-source RAG Q&A app
+Ingests PDFs, web pages, YouTube transcripts and pasted text into a pgvector knowledge base, then answers questions with source quotes and checked citations. It abstains when the evidence is missing.
+`TypeScript` `React` `Express` `PostgreSQL + pgvector` `BullMQ` `Redis` `Gemini` `Docker`
 
-### Job seekers
-- Register, log in and browse jobs
-- Search and filter job listings
-- Apply to jobs and track application status
 
-### Recruiters
-- Post and manage jobs
-- View applicants for each job and update their status (<accept or reject: keep what you built>)
+### [Event-Driven Order Processing System]([<repo-link>](https://github.com/Anushrinamdeo/Event-Driven-Order-Processing-System))
+Product and order services that communicate through RabbitMQ events, with Bull (Redis) background jobs, retries with exponential backoff, a dead letter queue and a priority queue. Runs with one Docker Compose command.
+`Node.js` `RabbitMQ` `Bull` `MongoDB` `Redis` `Docker Compose`
 
-### Platform
-- **JWT authentication** with protected routes
-- **Role-based access control (RBAC):** token and role checks in middleware on the API routes
-- **MongoDB indexes** on job search fields
+### [Job Portal and Recruitment Platform]([<repo-link>](https://github.com/Anushrinamdeo/Job-portal-))
+A MERN app with separate recruiter and job seeker roles, JWT authentication, protected routes and role-based access control, plus indexed job search.
+`React` `Node.js` `Express` `MongoDB` `JWT`
 
-## Tech stack
 
-| Layer | Technology |
+## Tech I work with
+
+| | |
 |---|---|
-| Frontend | React |
-| Backend | Node.js, Express |
-| Database | MongoDB |
-| Auth | JSON Web Tokens (JWT) |
+| **Languages** | JavaScript, TypeScript, Java, SQL, HTML, CSS |
+| **Backend** | Node.js, Express, REST APIs, Prisma, Bull / BullMQ, RabbitMQ, JWT |
+| **Frontend** | React, Tailwind CSS |
+| **Databases** | MongoDB, PostgreSQL (pgvector), Redis |
+| **AI** | Embeddings, RAG, vector search, Google Gemini, LangChain |
+| **Tools** | Docker, Docker Compose, AWS S3, Git, GitHub |
 
-## Architecture
+## Currently
+- 🔭 Building and polishing my projects
+- 🌱 Strengthening SQL and data structures and algorithms
+- 💬 Ask me about: RAG pipelines, message queues, and role-based access in MERN apps
 
-```mermaid
-flowchart LR
-    Browser[React app] -->|REST API + JWT| API[Express API]
-    API --> Auth[Auth and role middleware]
-    Auth --> Routes[Jobs and applications routes]
-    Routes --> DB[(MongoDB)]
-```
-
-## Getting started
-
-### Prerequisites
-- Node.js 18 or newer
-- A MongoDB database (local or Atlas)
-
-### Run it
-```bash
-git clone <repository-url>
-cd <repository-folder>
-
-# backend
-cd backend
-npm install
-cp .env.example .env
-npm run dev
-
-# frontend (in a second terminal)
-cd frontend
-npm install
-npm run dev
-```
-
-### Environment variables
-| Variable | Purpose |
-|---|---|
-| `MONGO_URI` | MongoDB connection string |
-| `JWT_SECRET` | Secret used to sign tokens |
-| `PORT` | Backend port |
-| <add the rest from your `.env.example`> | |
-
-## API overview
-
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| POST | `<path>` | Public | Register |
-| POST | `<path>` | Public | Log in |
-| GET | `<path>` | Public | List and search jobs |
-| POST | `<path>` | Recruiter | Create a job |
-| POST | `<path>` | Job seeker | Apply to a job |
-| <add the rest> | | | |
-
-## Search performance
-I added indexes on the job search fields and checked the query plan with `explain("executionStats")`.
-
-| Records | Without index | With index |
-|---|---|---|
-| <your count> | <your ms> | <your ms> |
-
-<Fill in your measured numbers, or delete this section.>
-
-## What I learned
-- How JWT authentication works end to end: signing, storing, verifying and expiry
-- How to protect routes and check roles in middleware
-- How indexes change MongoDB query plans
-- <add one or two things you learned yourself>
 
 
 ---
